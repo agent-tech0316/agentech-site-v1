@@ -14,26 +14,24 @@ const browser = await chromium.launch({ executablePath: browserPath, headless: t
 
 const expectedNames = [
   "Bill Wang",
-  "Meryl Li",
+  "Lydia Li",
   "Connie Sun",
-  "Xin Gao",
   "Wesley Fan",
   "Victoria Chen",
-  "William Wang",
   "George Huang",
   "Shuangyi Lian"
 ];
 const expectedCategories = [
   "leadership",
   "operations",
-  "strategy",
-  "hardware",
+  "leadership",
   "software",
   "robotics",
   "software",
-  "software",
   "product"
 ];
+
+const expectedCategoryCount = new Set(expectedCategories).size;
 
 after(async () => {
   await browser.close();
@@ -92,7 +90,7 @@ test("team categories remain distinct, readable, responsive, and journey-safe", 
       assert.equal(await page.locator("html").getAttribute("data-theme"), theme);
 
       const cards = page.locator("[data-team-card]");
-      assert.equal(await cards.count(), 9);
+      assert.equal(await cards.count(), expectedNames.length);
       assert.deepEqual((await cards.locator("[data-about-heading]").allTextContents()).map((name) => name.trim()), expectedNames);
       assert.deepEqual(await cards.evaluateAll((elements) => elements.map((card) => card.dataset.teamCategory)), expectedCategories);
 
@@ -144,10 +142,10 @@ test("team categories remain distinct, readable, responsive, and journey-safe", 
         );
       }
 
-      assert.equal(categoryRepresentatives.size, 7);
-      assert.equal(new Set([...categoryRepresentatives.values()].map((item) => item.roleColor)).size, 7);
-      assert.equal(new Set([...categoryRepresentatives.values()].map((item) => item.backgroundImage)).size, 7);
-      assert.equal(new Set([...categoryRepresentatives.values()].map((item) => item.orbitColor)).size, 7);
+      assert.equal(categoryRepresentatives.size, expectedCategoryCount);
+      assert.equal(new Set([...categoryRepresentatives.values()].map((item) => item.roleColor)).size, expectedCategoryCount);
+      assert.equal(new Set([...categoryRepresentatives.values()].map((item) => item.backgroundImage)).size, expectedCategoryCount);
+      assert.equal(new Set([...categoryRepresentatives.values()].map((item) => item.orbitColor)).size, expectedCategoryCount);
       assert.equal(new Set(measurements.map((item) => item.nameColor)).size, 1, "names should remain neutral");
       assert.equal(new Set(measurements.filter((item) => item.category === "software").map((item) => item.roleColor)).size, 1);
 
@@ -161,7 +159,7 @@ test("team categories remain distinct, readable, responsive, and journey-safe", 
           assert.equal(hoverBorder, measurement.roleColor, `${theme} ${category} hover border should use its category color`);
           hoverColors[category] = hoverBorder;
         }
-        assert.equal(new Set(Object.values(hoverColors)).size, 7);
+        assert.equal(new Set(Object.values(hoverColors)).size, expectedCategoryCount);
       }
 
       const journeyTabs = page.getByRole("tab");

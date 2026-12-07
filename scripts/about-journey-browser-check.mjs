@@ -163,12 +163,10 @@ test("About journey visual matrix remains ordered, stable, and unclipped", { ski
       const names = await page.locator("[data-team-card] [data-about-heading]").allTextContents();
       assert.deepEqual(names.map((name) => name.trim()), [
         "Bill Wang",
-        "Meryl Li",
+        "Lydia Li",
         "Connie Sun",
-        "Xin Gao",
         "Wesley Fan",
         "Victoria Chen",
-        "William Wang",
         "George Huang",
         "Shuangyi Lian"
       ]);

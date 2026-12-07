@@ -13,7 +13,6 @@ const expectedMembers = [
   ["Connie Sun", "Co-Founder and CEO", "Leadership", "leadership"],
   ["Wesley Fan", "Senior Software Engineer", "Software", "software"],
   ["Victoria Chen", "Senior Project Engineer", "Robotics", "robotics"],
-  ["William Wang", "Software Engineer", "Software", "software"],
   ["George Huang", "Software Engineer", "Software", "software"],
   ["Shuangyi Lian", "Product Manager", "Product", "product"]
 ];
@@ -33,8 +32,8 @@ test("the current team roster has the requested roles and semantic categories", 
   }
 
   assert.equal((teamRecords.match(/name: /g) ?? []).length, expectedMembers.length);
-  assert.doesNotMatch(teamRecords, /Xin Gao|xin-gao|Meryl Li/);
-  assert.equal((teamRecords.match(/category: "software"/g) ?? []).length, 3);
+  assert.doesNotMatch(teamRecords, /Xin Gao|xin-gao|Meryl Li|William Wang|william-wang/);
+  assert.equal((teamRecords.match(/category: "software"/g) ?? []).length, 2);
   assert.doesNotMatch(teamRecords, /tone:/, "presentation colors should live in the category stylesheet");
 });
 

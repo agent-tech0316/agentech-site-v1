@@ -57,13 +57,6 @@ const teamMembers = [
     avatar: "victoria-chen"
   },
   {
-    name: "William Wang",
-    role: "Software Engineer",
-    group: "Software",
-    category: "software",
-    avatar: "william-wang"
-  },
-  {
     name: "George Huang",
     role: "Software Engineer",
     group: "Software",

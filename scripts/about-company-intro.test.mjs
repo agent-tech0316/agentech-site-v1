@@ -74,7 +74,7 @@ test("journey uses the approved responsive three-card editorial layout", () => {
   assert.doesNotMatch(stylesheet, /\.tabs?\b|\.panels?\b|journey-panel-enter/);
 });
 
-test("the current eight-member roster preserves the remaining team order", () => {
+test("the current seven-member roster preserves the remaining team order", () => {
   const teamRecords = page.slice(page.indexOf("const teamMembers"), page.indexOf("] as const"));
   const originalMembers = [
     ["Bill Wang", "Founder"],
@@ -84,12 +84,11 @@ test("the current eight-member roster preserves the remaining team order", () =>
     ["Victoria Chen", "Senior Project Engineer"]
   ];
   const appendedMembers = [
-    ["William Wang", "Software Engineer", "Software"],
     ["George Huang", "Software Engineer", "Software"],
     ["Shuangyi Lian", "Product Manager", "Product"]
   ];
 
-  assert.equal((teamRecords.match(/\n\s+name:/g) ?? []).length, 8, "Exactly eight team records should be present");
+  assert.equal((teamRecords.match(/\n\s+name:/g) ?? []).length, 7, "Exactly seven team records should be present");
   for (const [name, role] of originalMembers) {
     assert.match(teamRecords, new RegExp(`name: "${name}"[\\s\\S]*?role: "${role}"`));
   }
@@ -98,10 +97,8 @@ test("the current eight-member roster preserves the remaining team order", () =>
   }
 
   const originalLastIndex = teamRecords.indexOf('name: "Victoria Chen"');
-  const williamIndex = teamRecords.indexOf('name: "William Wang"');
   const georgeIndex = teamRecords.indexOf('name: "George Huang"');
   const shuangyiIndex = teamRecords.indexOf('name: "Shuangyi Lian"');
-  assert.ok(originalLastIndex < williamIndex, "William Wang should follow Victoria Chen");
-  assert.ok(williamIndex < georgeIndex, "George Huang should follow William Wang");
+  assert.ok(originalLastIndex < georgeIndex, "George Huang should follow Victoria Chen");
   assert.ok(georgeIndex < shuangyiIndex, "Shuangyi Lian should follow George Huang");
 });

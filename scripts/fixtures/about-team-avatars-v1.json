@@ -41,16 +41,6 @@
       "sha256": "a593bf637969d2a5c15c28ab6ac03578c318fa2cb7ef1c5fe0e751adbab838c9"
     },
     {
-      "name": "William Wang",
-      "slug": "william-wang",
-      "objectFit": "contain",
-      "objectPosition": "50% 50%",
-      "width": 1145,
-      "height": 1374,
-      "bytes": 1718530,
-      "sha256": "421283fbc9fc8ba0c124ca98ee0f1f2607edc698c003e034947a0bdc7ca5e2b4"
-    },
-    {
       "name": "Shuangyi Lian",
       "slug": "shuangyi-lian",
       "objectFit": "contain",

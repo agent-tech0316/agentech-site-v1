@@ -19,7 +19,7 @@ async function readIdentity(url) {
   }
 }
 
-test("the six published team avatars preserve the approved source bytes", async () => {
+test("the published team avatars preserve the approved source bytes", async () => {
   const results = await Promise.all(
     fixture.avatars.map(async (avatar) => ({
       avatar,
@@ -32,7 +32,7 @@ test("the six published team avatars preserve the approved source bytes", async 
   assert.deepEqual(
     results.filter((result) => result.identity === null).map((result) => result.avatar.slug),
     [],
-    "all six approved avatar files must be published"
+    "all approved avatar files must be published"
   );
   for (const { avatar, identity } of results) {
     assert.equal(identity.bytes, avatar.bytes, `${avatar.slug} byte count changed`);
