@@ -68,3 +68,12 @@ test("seven restrained category palettes drive every requested card accent", () 
   assert.match(stylesheet, /\.card\[data-team-card\]:hover[\s\S]*?border-color:\s*var\(--team-accent\)/);
   assert.match(stylesheet, /:global\(:root\[data-theme="light"\]\)[\s\S]*?\.card\[data-team-card\]/);
 });
+
+test("names beside an avatar stay on one line on small screens", () => {
+  const block = stylesheet.match(
+    /@media \(max-width: 639px\)\s*\{\s*\.copyWithAvatar \[data-team-name\]\s*\{([\s\S]*?)\}\s*\}/
+  )?.[1];
+  assert.ok(block, "mobile rule for avatar names should exist");
+  assert.match(block, /white-space:\s*nowrap/);
+  assert.match(block, /font-size:\s*clamp\(/);
+});

@@ -232,3 +232,10 @@
 :global(:root[data-theme="light"]) :global(.about-theme-page) .card[data-team-card] [data-team-name] {
   color: #111827;
 }
+
+@media (max-width: 639px) {
+  .copyWithAvatar [data-team-name] {
+    font-size: clamp(1.2rem, 6.4vw, 1.875rem);
+    white-space: nowrap;
+  }
+}
