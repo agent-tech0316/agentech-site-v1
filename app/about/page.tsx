@@ -20,6 +20,9 @@ export async function generateMetadata(
   };
 }
 
+// Hidden for now: set to true to show the "At Agentech" statement and the Idea/Build/Share animations again.
+const showAboutJourney = false;
+
 const teamMembers = [
   {
     name: "Bill Y. W.",
@@ -62,7 +65,7 @@ export default function AboutPage() {
           </h1>
         </div>
 
-        <AboutJourney />
+        {showAboutJourney ? <AboutJourney /> : null}
 
         <div data-team-grid className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
           {teamMembers.map((member) => (

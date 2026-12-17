@@ -89,3 +89,9 @@ test("the current three-member roster preserves the remaining team order", () =>
   const indexes = members.map(([name]) => teamRecords.indexOf(`name: "${name}"`));
   assert.deepEqual(indexes, [...indexes].sort((a, b) => a - b), "team order should be Bill, Connie, Lydia");
 });
+
+test("the company journey (animations and statement) is kept in code but hidden behind a flag", () => {
+  assert.match(page, /const showAboutJourney = false;/, "journey flag should exist and be off");
+  assert.match(page, /\{showAboutJourney \? <AboutJourney \/> : null\}/);
+  assert.doesNotMatch(page, /^\s*<AboutJourney \/>\s*$/m, "journey must not render unconditionally");
+});
