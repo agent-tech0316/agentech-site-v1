@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 // await (await import(absolutePath)).checkServiceMenu(tab)
 // Browser setup/selection stays with the caller; this uses the real rendered UI.
 export async function checkServiceMenu(tab) {
-  await tab.playwright.getByRole("heading", { name: "Leadership and Technical Members", exact: true }).click();
+  await tab.playwright.getByRole("heading", { name: "Leadership", exact: true }).click();
   const trigger = tab.playwright.getByRole("link", { name: "Service", exact: true });
   const aigc = tab.playwright.getByRole("link", { name: "AIGC", exact: true });
   const category = tab.playwright.getByRole("button", { name: "Show AI-DEVELOPMENT services", exact: true });

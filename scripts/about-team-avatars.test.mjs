@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 import { readFile, stat } from "node:fs/promises";
 import test from "node:test";
 
-const fixture = await readFile(new URL("./fixtures/about-team-avatars-v1.json", import.meta.url), "utf8").then(
+const fixture = await readFile(new URL("./fixtures/about-team-avatars-v2.json", import.meta.url), "utf8").then(
   JSON.parse
 );
 
@@ -24,7 +24,7 @@ test("the published team avatars preserve the approved source bytes", async () =
     fixture.avatars.map(async (avatar) => ({
       avatar,
       identity: await readIdentity(
-        new URL(`../public/assets/about/team-avatars-v1/${avatar.slug}.png`, import.meta.url)
+        new URL(`../public/assets/about/team-avatars-v2/${avatar.slug}.png`, import.meta.url)
       )
     }))
   );

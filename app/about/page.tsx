@@ -22,53 +22,25 @@ export async function generateMetadata(
 
 const teamMembers = [
   {
-    name: "Bill Wang",
-    role: "Founder",
+    name: "Bill Y. W.",
+    role: "Founder &\nChair of Technology Committee",
     group: "Leadership",
     category: "leadership",
     avatar: "bill-wang"
   },
   {
-    name: "Lydia Li",
-    role: "Co-founder and COO",
-    group: "Operations",
-    category: "operations",
-    avatar: null
-  },
-  {
     name: "Connie Sun",
-    role: "Co-Founder and CEO",
+    role: "Co-Founder & CEO",
     group: "Leadership",
     category: "leadership",
-    avatar: null
+    avatar: "connie-sun"
   },
   {
-    name: "Wesley Fan",
-    role: "Senior Software Engineer",
-    group: "Software",
-    category: "software",
-    avatar: "wesley-fan"
-  },
-  {
-    name: "Victoria Chen",
-    role: "Senior Project Engineer",
-    group: "Robotics",
-    category: "robotics",
-    avatar: "victoria-chen"
-  },
-  {
-    name: "George Huang",
-    role: "Software Engineer",
-    group: "Software",
-    category: "software",
-    avatar: null
-  },
-  {
-    name: "Shuangyi Lian",
-    role: "Product Manager",
-    group: "Product",
-    category: "product",
-    avatar: "shuangyi-lian"
+    name: "Lydia Li",
+    role: "Co-Founder & COO",
+    group: "Operations",
+    category: "operations",
+    avatar: "lydia-li"
   }
 ] as const;
 
@@ -86,7 +58,7 @@ export default function AboutPage() {
             data-about-heading
             className="font-display mt-5 text-4xl font-bold tracking-[0.045em] text-white md:text-5xl"
           >
-            Leadership and Technical Members
+            Leadership
           </h1>
         </div>
 
@@ -109,7 +81,7 @@ export default function AboutPage() {
                 >
                   <Image
                     className={teamStyles.avatar}
-                    src={`/assets/about/team-avatars-v1/${member.avatar}.png`}
+                    src={`/assets/about/team-avatars-v2/${member.avatar}.png`}
                     alt=""
                     fill
                     sizes="68px"
@@ -141,7 +113,13 @@ export default function AboutPage() {
                   data-team-role
                   className="mt-7 max-w-[23rem] text-[13px] font-medium leading-6 tracking-[0.035em]"
                 >
-                  <span data-team-role-marker className={teamStyles.roleMarker}>&gt;</span> {member.role}
+                  <span data-team-role-marker className={teamStyles.roleMarker}>&gt;</span>{" "}
+                  {member.role.split("\n").map((line, index) => (
+                    <span key={line}>
+                      {index > 0 ? <br /> : null}
+                      {line}
+                    </span>
+                  ))}
                 </p>
               </div>
             </article>

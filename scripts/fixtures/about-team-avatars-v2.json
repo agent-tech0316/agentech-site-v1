@@ -1,0 +1,34 @@
+{
+  "avatars": [
+    {
+      "name": "Bill Wang",
+      "slug": "bill-wang",
+      "objectFit": "cover",
+      "objectPosition": "50% 50%",
+      "width": 512,
+      "height": 512,
+      "bytes": 296693,
+      "sha256": "1a8b394ee702996af710ec8b7a5966f7a46bd61c5aa2f0504cfa85aa3d0302b3"
+    },
+    {
+      "name": "Lydia Li",
+      "slug": "lydia-li",
+      "objectFit": "cover",
+      "objectPosition": "50% 50%",
+      "width": 512,
+      "height": 512,
+      "bytes": 307305,
+      "sha256": "b9c09a6515a61e4f63ceb59e73f9626154f1c5fcac8f3085466d5f9782f5276e"
+    },
+    {
+      "name": "Connie Sun",
+      "slug": "connie-sun",
+      "objectFit": "cover",
+      "objectPosition": "50% 50%",
+      "width": 512,
+      "height": 512,
+      "bytes": 316474,
+      "sha256": "bb8380d47deb66abbf5ea917e4ff9997c62da7a268fe4a2194c2c535c3cee0cb"
+    }
+  ]
+}

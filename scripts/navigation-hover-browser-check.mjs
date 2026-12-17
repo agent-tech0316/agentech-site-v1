@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 // A Browser skill tab on /about, desktop viewport. The hold intentionally lasts
 // longer than a close delay: a slow pointer path inside the navigation must work.
 export async function checkNavigationHover(tab, name = "Service") {
-  await tab.playwright.getByRole("heading", { name: "Leadership and Technical Members", exact: true }).click();
+  await tab.playwright.getByRole("heading", { name: "Leadership", exact: true }).click();
   const trigger = tab.playwright.getByRole("link", { name, exact: true });
   const center = await tab.playwright.evaluate((menuName) => {
     const element = document.querySelector(`[data-menu-name="${menuName}"][data-mobile="false"] [data-service-menu-trigger]`);

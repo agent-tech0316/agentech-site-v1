@@ -8,13 +8,9 @@ const [page, stylesheet] = await Promise.all([
 ]);
 
 const expectedMembers = [
-  ["Bill Wang", "Founder", "Leadership", "leadership"],
-  ["Lydia Li", "Co-founder and COO", "Operations", "operations"],
-  ["Connie Sun", "Co-Founder and CEO", "Leadership", "leadership"],
-  ["Wesley Fan", "Senior Software Engineer", "Software", "software"],
-  ["Victoria Chen", "Senior Project Engineer", "Robotics", "robotics"],
-  ["George Huang", "Software Engineer", "Software", "software"],
-  ["Shuangyi Lian", "Product Manager", "Product", "product"]
+  ["Bill Y. W.", "Founder &\\\\nChair of Technology Committee", "Leadership", "leadership"],
+  ["Lydia Li", "Co-Founder & COO", "Operations", "operations"],
+  ["Connie Sun", "Co-Founder & CEO", "Leadership", "leadership"]
 ];
 
 const categories = ["leadership", "operations", "strategy", "hardware", "software", "robotics", "product"];
@@ -33,7 +29,6 @@ test("the current team roster has the requested roles and semantic categories", 
 
   assert.equal((teamRecords.match(/name: /g) ?? []).length, expectedMembers.length);
   assert.doesNotMatch(teamRecords, /Xin Gao|xin-gao|Meryl Li|William Wang|william-wang/);
-  assert.equal((teamRecords.match(/category: "software"/g) ?? []).length, 2);
   assert.doesNotMatch(teamRecords, /tone:/, "presentation colors should live in the category stylesheet");
 });
 

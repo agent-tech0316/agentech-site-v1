@@ -16,7 +16,7 @@ test("About keeps the production canonical and inherited Open Graph metadata", (
 });
 
 test("interactive company journey stays between the team heading and cards without turning the page into a client component", () => {
-  const headingIndex = page.indexOf("Leadership and Technical Members");
+  const headingIndex = page.indexOf("Leadership");
   const introIndex = page.indexOf("<AboutJourney />");
   const cardsIndex = page.indexOf("data-team-grid");
 
@@ -74,31 +74,18 @@ test("journey uses the approved responsive three-card editorial layout", () => {
   assert.doesNotMatch(stylesheet, /\.tabs?\b|\.panels?\b|journey-panel-enter/);
 });
 
-test("the current seven-member roster preserves the remaining team order", () => {
+test("the current three-member roster preserves the remaining team order", () => {
   const teamRecords = page.slice(page.indexOf("const teamMembers"), page.indexOf("] as const"));
-  const originalMembers = [
-    ["Bill Wang", "Founder"],
-    ["Lydia Li", "Co-founder and COO"],
-    ["Connie Sun", "Co-Founder and CEO"],
-    ["Wesley Fan", "Senior Software Engineer"],
-    ["Victoria Chen", "Senior Project Engineer"]
-  ];
-  const appendedMembers = [
-    ["George Huang", "Software Engineer", "Software"],
-    ["Shuangyi Lian", "Product Manager", "Product"]
+  const members = [
+    ["Bill Y. W.", "Founder &\\\\nChair of Technology Committee"],
+    ["Connie Sun", "Co-Founder & CEO"],
+    ["Lydia Li", "Co-Founder & COO"]
   ];
 
-  assert.equal((teamRecords.match(/\n\s+name:/g) ?? []).length, 7, "Exactly seven team records should be present");
-  for (const [name, role] of originalMembers) {
+  assert.equal((teamRecords.match(/\n\s+name:/g) ?? []).length, 3, "Exactly three team records should be present");
+  for (const [name, role] of members) {
     assert.match(teamRecords, new RegExp(`name: "${name}"[\\s\\S]*?role: "${role}"`));
   }
-  for (const [name, role, group] of appendedMembers) {
-    assert.match(teamRecords, new RegExp(`name: "${name}"[\\s\\S]*?role: "${role}"[\\s\\S]*?group: "${group}"`));
-  }
-
-  const originalLastIndex = teamRecords.indexOf('name: "Victoria Chen"');
-  const georgeIndex = teamRecords.indexOf('name: "George Huang"');
-  const shuangyiIndex = teamRecords.indexOf('name: "Shuangyi Lian"');
-  assert.ok(originalLastIndex < georgeIndex, "George Huang should follow Victoria Chen");
-  assert.ok(georgeIndex < shuangyiIndex, "Shuangyi Lian should follow George Huang");
+  const indexes = members.map(([name]) => teamRecords.indexOf(`name: "${name}"`));
+  assert.deepEqual(indexes, [...indexes].sort((a, b) => a - b), "team order should be Bill, Connie, Lydia");
 });
