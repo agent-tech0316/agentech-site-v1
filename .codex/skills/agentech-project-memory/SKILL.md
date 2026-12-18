@@ -50,6 +50,16 @@ Snapshot context: 2026-09-03, branch `main`, HEAD `c98fd40`. At snapshot time th
 - Preserve the dirty worktree. Do not reset, overwrite unrelated changes, create/merge a PR, or push unless explicitly requested.
 - The user's collaboration preference: if a request is long or imprecise, first restate it as a short professional requirement. Execute directly unless there are multiple materially different product choices.
 
+## Release and operations handoff (2026-12-17)
+
+- About page is live: three Leadership members in this order — Bill Y. W. (Founder & Chair of Technology Committee), Connie Sun (Co-Founder & CEO), Lydia Li (Co-Founder & COO). Avatars live in `public/assets/about/team-avatars-v2/`. The "At Agentech" statement and Idea/Build/Share animation are hidden by `const showAboutJourney = false;` in `app/about/page.tsx`; the code is kept, flip the flag to show it again. Old `team-avatars-v1/` and `lib/site-data.ts` `leadership` are unused leftovers.
+- Vercel: project `agentech-site-v1` under team scope `agentech-projects` (the other team, `agentech-website`, is not the site). Production Branch is `main`; every push to `main` auto-deploys to `www.agent-tech.ai` in about 2 minutes. `agent-tech.ai` redirects to `www`. DNS is at Cloudflare.
+- Tools that work from the terminal: `gh` (GitHub, logged in) and `vercel` CLI (logged in; always pass `--scope agentech-projects`). Read-only checks (`vercel ls`, `vercel project ls`) are fine without asking; rollbacks, env-var changes and deletions need the user's explicit yes. Never ask for tokens in chat.
+- Review flow the user prefers: work on a non-`main` branch, push it, and share that branch's fixed Vercel preview URL (`agentech-site-v1-git-<branch>-agentech-projects.vercel.app`). Previews require a Vercel login, which is intended; only custom domains are public. Go live only when the user says to push to `main`.
+- Going live: `git fetch`, confirm `origin/main` is an ancestor of the branch, then `git push origin <branch>:main` (no force, no PR, no merge commit). If `main` moved (a daily news-import workflow commits to it), `git rebase` the branch onto `origin/main` first. Then wait for the Production deployment to be Ready and check `https://www.agent-tech.ai/<route>`. Rollback: Vercel instant rollback to the previous deployment, or a revert commit; never rewrite history.
+- The user is a business owner, not a developer: explain in plain language, give every term in both English and Chinese together (for example Main / 正式版, Branch / 分支), and keep diagrams very simple.
+- Known leftovers: `npm audit` reports vulnerabilities (separate task); browser-check scripts `about-journey-browser-check.mjs` and `about-team-colors-browser-check.mjs` still list the old roster; the account has no two-factor authentication yet (user must enable it in the browser).
+
 ## Short prompt to give another agent
 
 ```text
